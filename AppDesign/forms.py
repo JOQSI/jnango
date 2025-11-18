@@ -1,6 +1,5 @@
 from django import forms
-from django.contrib.auth import password_validation
-from django.core.exceptions import ValidationError
+from django.contrib.auth.forms import UserCreationForm
 from .models import user_registrated, AdvUser, InteriorDesignRequest, Category
 
 
@@ -10,23 +9,39 @@ class RegisterUserForm(forms.ModelForm):
         label='Ф.И.О.',
         widget=forms.TextInput()
     )
-    email = forms.EmailField(required=True, label='Адрес электронной почты')
-    password1 = forms.CharField(label='Пароль', widget=forms.PasswordInput, help_text=password_validation.password_validators_help_text_html())
-    password2 = forms.CharField(label='Пароль (повторно)', widget=forms.PasswordInput, help_text='Повторите тот же самый пароль еще раз')
+    email = forms.CharField(
+        required=True,
+        label='Адрес электронной почты',
+        widget=forms.TextInput()
+    )
+    password1 = forms.CharField(
+        label='Пароль',
+        widget=forms.PasswordInput,
+        help_text=''
+    )
+    password2 = forms.CharField(
+        label='Пароль (повторно)',
+        widget=forms.PasswordInput,
+        help_text='Повторите тот же самый пароль еще раз'
+    )
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        return email
 
     def clean_password1(self):
-        password1 = self.cleaned_data['password1']
-        if password1:
-            password_validation.validate_password(password1)
+        password1 = self.cleaned_data.get('password1')
         return password1
 
     def clean(self):
-        super().clean()
-        password1 = self.cleaned_data['password1']
-        password2 = self.cleaned_data['password2']
+        cleaned_data = super().clean()
+        password1 = cleaned_data.get('password1')
+        password2 = cleaned_data.get('password2')
+
         if password1 and password2 and password1 != password2:
-            errors = {'password2': ValidationError('Введенные пароли не совпадают', code='password_mismatch')}
-            raise ValidationError(errors)
+            self.add_error('password2', 'Введенные пароли не совпадают')
+
+        return cleaned_data
 
     def save(self, commit=True):
         user = super().save(commit=False)
@@ -40,8 +55,8 @@ class RegisterUserForm(forms.ModelForm):
 
     class Meta:
         model = AdvUser
+        fields = ('full_name', 'username', 'email', 'password1', 'password2', 'send_messages')
 
-        fields = ('full_name','username', 'email', 'password1', 'password2', 'send_messages')
 
 class InteriorDesignRequestForm(forms.ModelForm):
     new_category = forms.CharField(max_length=100, required=False, label="Категория")
@@ -49,7 +64,7 @@ class InteriorDesignRequestForm(forms.ModelForm):
 
     class Meta:
         model = InteriorDesignRequest
-        fields = ['name','email', 'phone', 'project_description', 'design_image', 'new_category', 'is_urgent']
+        fields = ['name', 'email', 'phone', 'project_description', 'design_image', 'new_category', 'is_urgent']
         widgets = {
             'project_description': forms.Textarea(attrs={'rows': 4}),
         }
@@ -60,4 +75,3 @@ class InteriorDesignRequestForm(forms.ModelForm):
             category, created = Category.objects.get_or_create(name=category_name)
             return category
         return None
-

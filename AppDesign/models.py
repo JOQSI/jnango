@@ -38,7 +38,6 @@ class InteriorDesignRequest(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, null=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Новая', verbose_name="Статус")
     user = models.ForeignKey(AdvUser ,on_delete=models.CASCADE)
-    is_urgent = models.BooleanField(default=False, verbose_name='Срочность')
 
     def __str__(self):
         return f"Заявка от {self.name}, Статус {self.status}"

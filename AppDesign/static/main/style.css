@@ -4,7 +4,7 @@
 }
 
 body {
-    background-color: #F4D9A3;
+    background-color: #a2e4e4;
 }
 
 .nav-block {
@@ -45,7 +45,6 @@ main {
 
 main > form > input[type="submit"] {
     display: block;
-    background: black;
     width: 30%;
     height: 30px;
     color: white;
@@ -61,7 +60,6 @@ main > form > input[type="submit"]:hover {
 
 main > form > input[type="submit"]:active {
     background: #32982F;
-    color: black;
 }
 
 main > div > div {
@@ -70,7 +68,6 @@ main > div > div {
     margin-bottom: 5%;
     border-radius: 30px;
     border: solid 2px black;
-    box-shadow: 10px -10px 100px black;
 }
 
 .delete {
@@ -79,7 +76,6 @@ main > div > div {
     margin-top: 10%;
     border-radius: 30px;
     border: solid 2px black;
-    box-shadow: 10px -10px 100px black;
 }
 
 .request-card > div {
@@ -155,37 +151,6 @@ main > div > div {
     transition: background,color 0.2s ease-in;
 }
 
-.dropdown-menu {
-    text-align: center;
-    background: black;
-}
-
-.dropdown-menu > a {
-    background: black;
-    color: ;
-    font-weight: bold;
-}
-
-.dropdown-menu > a:hover {
-    background: ;
-    color: black;
-}
-
-.dropdown-menu > a:active {
-    background: black;
-    color: white;
-}
-
-.dropdown-menu > form > button[type="submit"] {
-    background: black;
-    color: ;
-    font-weight: bold;
-}
-
-.dropdown-menu > form > button[type="submit"]:hover {
-    background: ;
-    color: black;
-}
 
 .dropdown-menu > form > button[type="submit"]:active {
     background: black;
@@ -195,10 +160,6 @@ main > div > div {
 .counter {
     font-weight: bold;
     text-align: center;
-}
-
-.counter > span {
-    color: #32982F;
 }
 
 .form-poisk {

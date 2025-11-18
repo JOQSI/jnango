@@ -40,13 +40,11 @@
             <p class="request-status"><span>Статус</span>: {{ request.status }}</p>
             <p class="request-date"><span>Дата создания</span>: {{ request.created_at }}</p>
             {% if request.is_urgent %}
-                <p class="request-urgent">Эта заявка срочная!</p>
-            {% else %}
-                <p class="request-urgent">Данная заявка не срочная.</p>
-            {% endif %}
-        </div>
-    {% empty %}
+                <p class="urgent-label">Срочная заявка!</p>
+            {% endif %}  
+        </div>  
+    {% empty %}  
         <p>Заявок пока что нет.</p>
-    {% endfor %}
+    {% endfor %}  
 </div>
 {% endblock %}
