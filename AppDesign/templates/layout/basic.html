@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    {% load bootstrap4 %}
+    {% load static %}
+    {% bootstrap_css %}
+    {% bootstrap_javascript jquery='slim' %}
+    <link rel="stylesheet" type="text/css" href="{% static 'main/style.css' %}">
+    <title>{% block title %} Главная {% endblock %} - Design.pro</title>
+</head>
+<body>
+    <header>
+        <div class="nav-block">
+            <h2>Design.pro</h2>
+            {% if user.is_authenticated %}
+                <div class="navigation">
+                    <a href="{% url 'catalog:index' %}">Главная</a>
+                    {% if user.is_superuser %}
+                        <a href="{% url 'admin:index' %}">Админка</a>
+                    {% endif %}
+                    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">Профиль</a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="{% url 'catalog:profile' %}">Мои заявки</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="{% url 'catalog:create_requests' %}">Создать заявку</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="{% url 'catalog:delete_request' %}">Удалить заявки</a>
+                        <div class="dropdown-divider"></div>
+                        <form action="{% url 'catalog:logout' %}" method="post">
+                            {% csrf_token %}<button class="dropdown-item" type="submit">Выйти</button>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <div class="navigation">
+                    <a href="{% url 'catalog:register' %}">Регистрация</a>
+                    <a href="{% url 'catalog:login' %}">Вход</a>
+                </div>
+            {% endif %}
+        </div>
+    </header>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>
